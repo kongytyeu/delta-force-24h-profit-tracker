@@ -1,0 +1,13 @@
+# Packaged releases
+*.zip
+*.crx
+
+# Browser and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local test output
+coverage/
+tmp/

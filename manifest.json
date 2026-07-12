@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "三角洲 24H 盈亏",
+  "version": "1.1.0",
+  "description": "在浏览器本地统计三角洲行动最近24小时盈亏，不上传任何数据。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.wegame.com.cn/helper/df/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "三角洲 24H 盈亏",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.wegame.com.cn/helper/df/*"],
+      "js": ["core.js", "page-capture.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.wegame.com.cn/helper/df/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

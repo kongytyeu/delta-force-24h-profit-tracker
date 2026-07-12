@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三角洲 24H 盈亏</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">24</div>
+      <div class="brand-copy">
+        <h1>三角洲 24H 盈亏</h1>
+        <div class="status"><span class="status-dot" id="statusDot"></span><span id="statusText">等待战绩数据</span></div>
+      </div>
+      <button class="icon-button" id="refreshButton" type="button" title="刷新当前 WeGame 战绩页" aria-label="刷新当前 WeGame 战绩页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg>
+      </button>
+    </header>
+
+    <section class="account-row" id="accountRow" hidden>
+      <label for="accountSelect">当前账号</label>
+      <select id="accountSelect"></select>
+    </section>
+
+    <section class="profit-panel" aria-labelledby="profitLabel">
+      <div class="eyebrow" id="profitLabel">滚动近24小时盈亏</div>
+      <div class="profit-value neutral" id="profitValue">0</div>
+      <div class="window-text" id="windowText">尚未捕获对局</div>
+    </section>
+
+    <section class="metrics" aria-label="24小时统计">
+      <div class="metric"><span>对局</span><strong id="matchCount">0</strong></div>
+      <div class="metric"><span>游玩时长</span><strong id="durationValue">0分钟</strong></div>
+      <div class="metric"><span>总带入</span><strong id="investmentValue">0</strong></div>
+      <div class="metric"><span>总带出</span><strong id="gainedValue">0</strong></div>
+      <div class="metric"><span>每小时平均带出</span><strong id="hourlyGainedValue">0</strong></div>
+      <div class="metric"><span>最后同步</span><strong id="updatedValue">-</strong></div>
+    </section>
+
+    <section class="recent-section" id="recentSection" hidden>
+      <div class="section-title"><h2>最近对局</h2><span id="recordCount"></span></div>
+      <div class="record-list" id="recordList"></div>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 19h16M6 16l4-5 3 3 5-7"/></svg>
+      </div>
+      <strong>暂无战绩数据</strong>
+      <span>打开 WeGame 战绩页并刷新一次</span>
+    </section>
+
+    <footer class="actions">
+      <button class="primary-button" id="openWegameButton" type="button">打开 WeGame 战绩页</button>
+      <button class="danger-link" id="clearButton" type="button" disabled>清除本地记录</button>
+    </footer>
+
+    <section class="confirm-panel" id="confirmPanel" hidden>
+      <strong>清除当前账号的本地记录？</strong>
+      <div>
+        <button class="secondary-button" id="cancelClearButton" type="button">取消</button>
+        <button class="danger-button" id="confirmClearButton" type="button">清除</button>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

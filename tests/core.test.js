@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const core = require("../core.js");
+const core = require("../extension/core.js");
 
 test("extracts and normalizes GetBattleList rows", () => {
   const payload = {

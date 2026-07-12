@@ -31,7 +31,7 @@ function loadContentScript() {
       }
     }
   };
-  const source = fs.readFileSync(path.join(__dirname, "..", "content.js"), "utf8");
+  const source = fs.readFileSync(path.join(__dirname, "..", "extension", "content.js"), "utf8");
   vm.runInNewContext(source, context);
   return { listeners, sent, posted };
 }

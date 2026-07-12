@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const core = require("../core.js");
+const core = require("../extension/core.js");
 
 test("captures a wrapped WeGame fetch response through Response.text", async () => {
   const url = "https://www.wegame.com.cn/api/v1/wegame.pallas.dfm.DfmBattle/GetBattleList";
@@ -59,7 +59,7 @@ test("captures a wrapped WeGame fetch response through Response.text", async () 
     Request: MockRequest,
     XMLHttpRequest: MockXhr
   };
-  const source = fs.readFileSync(path.join(__dirname, "..", "page-capture.js"), "utf8");
+  const source = fs.readFileSync(path.join(__dirname, "..", "extension", "page-capture.js"), "utf8");
   vm.runInNewContext(source, context);
 
   await window.fetch(url, { body: JSON.stringify({ openid: "account-a" }) });

@@ -24,7 +24,7 @@
 1. 下载源码并解压。
 2. Chrome 打开 `chrome://extensions`；Edge 打开 `edge://extensions`。
 3. 开启“开发者模式”，点击“加载已解压的扩展程序”。
-4. 选择项目根目录。
+4. 选择项目中的 `extension` 目录。
 5. 登录 WeGame 三角洲助手并打开战绩页，刷新一次页面。
 6.超过单页显示的战绩需要自行翻页
    
@@ -36,7 +36,7 @@
 node --test tests/*.test.js
 ```
 
-扩展会识别 `DfmBattle/GetBattleList` 响应。图标源文件位于 `icons/icon-source.svg`，发布用 PNG 从该源文件导出。
+仓库结构保持精简：可安装扩展全部位于 `extension/`，自动测试位于 `tests/`。扩展会识别 `DfmBattle/GetBattleList` 响应，图标源文件位于 `extension/icons/icon-source.svg`。
 
 ## 数据边界
 

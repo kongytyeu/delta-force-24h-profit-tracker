@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "三角洲 24H 盈亏",
-  "version": "1.1.0",
+  "name": "三角洲行动 24 小时盈亏助手",
+  "version": "1.1.1",
   "description": "在浏览器本地统计三角洲行动最近24小时盈亏，不上传任何数据。",
   "permissions": ["storage"],
   "host_permissions": ["https://www.wegame.com.cn/helper/df/*"],
@@ -9,7 +9,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "三角洲 24H 盈亏",
+    "default_title": "三角洲行动 24 小时盈亏助手",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
